@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block content %}
+<section class="quiz-page">
+  <div class="progress-head"><span>YOUR QUIZ</span><b>{{index}} / {{total}}</b></div>
+  <div class="progress-dots">{% for n in range(1,total+1) %}<span class="{% if n<=index %}done{% endif %}">{{n}}</span>{% endfor %}</div>
+  <div class="question-mascot">🐻</div>
+  <div class="question-paper"><span class="question-label">QUESTION {{index}}</span><h1>{{q.prompt}}</h1><p>Choose your answer 💗</p></div>
+  <form method="post" action="{{url_for('quiz_answer')}}" class="choices">
+    <button class="choice" name="choice" value="a" type="submit">
+      {% if q.image_a %}<img src="{{url_for('static',filename='uploads/'+q.image_a)}}">{% else %}<span class="choice-emoji">{{q.caption_a[:2] if q.caption_a else '🌸'}}</span>{% endif %}
+      <strong>{{q.option_a}}</strong><small>{{q.caption_a}}</small>
+    </button>
+    <button class="choice" name="choice" value="b" type="submit">
+      {% if q.image_b %}<img src="{{url_for('static',filename='uploads/'+q.image_b)}}">{% else %}<span class="choice-emoji">{{q.caption_b[:2] if q.caption_b else '✨'}}</span>{% endif %}
+      <strong>{{q.option_b}}</strong><small>{{q.caption_b}}</small>
+    </button>
+  </form>
+  <p class="gentle-note">No pressure — just for fun! ☁️</p>
+</section>
+{% endblock %}

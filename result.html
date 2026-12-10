@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<section class="result-page">
+  <div class="confetti">✦　♡　✧　⭐　♡</div>
+  <div class="result-mascot">🐻🎀</div>
+  <div class="result-paper">
+    <div class="tape">QUIZ FINISHED!</div>
+    <h1>{{s.result_title}}</h1>
+    <p class="result-name">Well played, {{name}}! 💗</p>
+    <div class="score-circle"><strong>{{score}}</strong><span>/ {{total}}</span></div>
+    <p>{{s.result_message}}</p>
+    <div class="result-actions"><a class="primary-btn" href="{{url_for('home')}}">Play again ↻</a><a class="soft-btn" href="{{url_for('leaderboard')}}">Scoreboard 🏆</a></div>
+  </div>
+  <p class="gentle-note">Thanks for playing. Share the fun, not private details! ☁️</p>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<section class="leader-page">
+  <a class="back-link" href="{{url_for('home')}}">← Back to home</a>
+  <div class="score-banner"><span>🏆</span><strong>Scoreboard</strong><span>🏆</span></div>
+  <p class="score-note">Recent quiz players ✨</p>
+  <div class="leader-card">
+    {% if rows %}
+      {% for row in rows %}
+      <div class="leader-row"><span class="rank">{{loop.index}}</span><strong>{{row.player_name}}</strong><span class="points">{{row.score}} / {{row.total}}</span></div>
+      {% endfor %}
+    {% else %}<div class="empty-state">Abhi koi score nahi hai.<br>First quiz tum khelo! 💗</div>{% endif %}
+  </div>
+  <a class="primary-btn full-btn" href="{{url_for('home')}}">Quiz shuru karo ➜</a>
+</section>
+{% endblock %}
