@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero">
+  <div class="logo-art"><span class="spark">✦</span><span class="mascot">🐻</span><div class="logo-words"><span class="logo-dark">Pink</span><span class="logo-pink">ify</span><small>your little fun corner</small></div><span class="mascot side">🐰</span></div>
+  <div class="speech"><span>{{s.welcome}}</span><i>♡</i></div>
+  <div class="bear-row"><span class="tiny-star">✧</span><span class="big-bear">🐻</span><span class="tiny-star">⭐</span></div>
+  <div class="paper">
+    <div class="tape">♡ PINKIFY QUIZ ♡</div>
+    <h1>{{s.intro}}</h1>
+    <p class="subtext">Dekhte hain, tum ek doosre ko kitna jaante ho! ✨</p>
+    <form action="{{url_for('quiz_start')}}" method="post" class="name-form">
+      <label for="player_name">Tumhara naam kya hai?</label>
+      <input id="player_name" name="player_name" maxlength="24" placeholder="Apna naam likho..." required>
+      <button class="primary-btn" type="submit">Quiz shuru karo <span>➜</span></button>
+    </form>
+  </div>
+  <a class="score-banner" href="{{url_for('leaderboard')}}"><span>🏆</span><strong>Scoreboard</strong><span>🏆</span></a>
+  <div class="score-note">Doston ne kitni quizzes kheli? 💫</div>
+  <div class="bottom-card"><div class="mini-bear">🐰</div><h3>Ready for some fun?</h3><p>Choose, laugh and enjoy the quiz!</p><a href="{{url_for('leaderboard')}}" class="soft-btn">View scoreboard</a></div>
+</section>
+{% endblock %}

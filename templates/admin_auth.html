@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<section class="admin-auth">
+  <div class="admin-icon">🔐</div><h1>{{'Create Admin Account' if setup else 'Admin Login'}}</h1>
+  <p>{{'First time setup: create your private admin login.' if setup else 'Sign in to customize Pinkify.'}}</p>
+  <form method="post" class="admin-form">
+    <label>Username</label><input name="username" minlength="3" required>
+    <label>Password</label><input name="password" type="password" minlength="{{12 if setup else 1}}" required>
+    {% if setup %}<small>Use at least 12 characters for a stronger password.</small>{% endif %}
+    <button class="primary-btn" type="submit">{{'Create account' if setup else 'Login'}}</button>
+  </form>
+  <a class="back-link" href="{{url_for('home')}}">← Back to website</a>
+</section>
+{% endblock %}
