@@ -186,23 +186,43 @@ def admin():
 
 @app.route("/admin/setup", methods=["GET","POST"])
 def admin_setup():
-    con=db()
-    exists=con.execute("SELECT COUNT(*) FROM admins").fetchone()[0]
+    con = db()
+    exists = con.execute("SELECT COUNT(*) FROM admins").fetchone()[0]
     con.close()
+
     if exists:
         return redirect(url_for("admin_login"))
-    if request.method=="POST":
-        username=(request.form.get("username") or "").strip()
-        password=request.form.get("password") or ""
-        if len(username)<3 or len(password)<12:
-            flash("Username kam se kam 3 aur password kam se kam 12 characters ka rakho.","error")
+
+    setup_key = os.environ.get("ADMIN_SETUP_KEY")
+
+    if not setup_key:
+        return "Admin setup is disabled.", 403
+
+    if request.method == "POST":
+        entered_key = request.form.get("setup_key", "")
+
+        if not secrets.compare_digest(entered_key, setup_key):
+            flash("Invalid setup key.", "error")
+            return redirect(url_for("admin_setup"))
+
+        username = (request.form.get("username") or "").strip()
+        password = request.form.get("password") or ""
+
+        if len(username) < 3 or len(password) < 12:
+            flash("Username kam se kam 3 aur password kam se kam 12 characters ka rakho.", "error")
         else:
-            con=db()
-            con.execute("INSERT INTO admins(username,password_hash) VALUES(?,?)",(username,generate_password_hash(password)))
-            con.commit(); con.close()
-            flash("Admin account ban gaya. Ab login karo.","success")
+            con = db()
+            con.execute(
+                "INSERT INTO admins(username,password_hash) VALUES(?,?)",
+                (username, generate_password_hash(password))
+            )
+            con.commit()
+            con.close()
+
+            flash("Admin account ban gaya. Ab login karo.", "success")
             return redirect(url_for("admin_login"))
-    return render_template("admin_auth.html",s=settings(),setup=True)
+
+    return render_template("admin_auth.html", s=settings(), setup=True)
 
 @app.route("/admin/login", methods=["GET","POST"])
 def admin_login():
