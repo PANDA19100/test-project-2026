@@ -8,6 +8,7 @@
     <h1>{{s.intro}}</h1>
     <p class="subtext">Dekhte hain, tum ek doosre ko kitna jaante ho! ✨</p>
     <form action="{{url_for('quiz_start')}}" method="post" class="name-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label for="player_name">Tumhara naam kya hai?</label>
       <input id="player_name" name="player_name" maxlength="24" placeholder="Apna naam likho..." required>
       <button class="primary-btn" type="submit">Quiz shuru karo <span>➜</span></button>
