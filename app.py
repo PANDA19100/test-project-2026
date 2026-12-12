@@ -3,6 +3,7 @@ from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
+from flask_wtf.csrf import CSRFProtect
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(ROOT, "pinkify.db")
@@ -11,6 +12,7 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("PINKIFY_SECRET_KEY") or secrets.token_hex(32)
+csrf = CSRFProtect(app)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 ALLOWED = {"png", "jpg", "jpeg", "webp", "gif"}
 
