@@ -5,6 +5,7 @@
   <div class="question-mascot">🐻</div>
   <div class="question-paper"><span class="question-label">QUESTION {{index}}</span><h1>{{q.prompt}}</h1><p>Choose your answer 💗</p></div>
   <form method="post" action="{{url_for('quiz_answer')}}" class="choices">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button class="choice" name="choice" value="a" type="submit">
       {% if q.image_a %}<img src="{{url_for('static',filename='uploads/'+q.image_a)}}">{% else %}<span class="choice-emoji">{{q.caption_a[:2] if q.caption_a else '🌸'}}</span>{% endif %}
       <strong>{{q.option_a}}</strong><small>{{q.caption_a}}</small>
