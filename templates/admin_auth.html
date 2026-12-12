@@ -3,6 +3,7 @@
   <div class="admin-icon">🔐</div><h1>{{'Create Admin Account' if setup else 'Admin Login'}}</h1>
   <p>{{'First time setup: create your private admin login.' if setup else 'Sign in to customize Pinkify.'}}</p>
   <form method="post" class="admin-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     {% if setup %}
 <label>Setup Key</label>
 <input name="setup_key" type="password" required>
