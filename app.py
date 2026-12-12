@@ -37,7 +37,7 @@ def init_db():
     );
     """)
     defaults = {
-      "site_name":"Pinkify", "tagline":"A little quiz, a lot of fun!",
+      "site_name":"SoulSync", "tagline":"A little quiz, a lot of fun!",
       "welcome":"Kya tum mujhe kitna jaante ho?",
       "intro":"Apne dost ka naam likho aur fun quiz shuru karo!",
       "primary":"#1598f4", "background":"#dceeff", "accent":"#ff7aa8",
