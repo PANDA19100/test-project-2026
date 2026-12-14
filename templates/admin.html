@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block content %}
 <section class="admin-page">
-  <div class="admin-heading"><div><span class="eyebrow">PINKIFY CONTROL ROOM</span><h1>Admin Dashboard 🎀</h1></div><a class="soft-btn" href="{{url_for('admin_logout')}}">Logout</a></div>
+  <div class="admin-heading"><div><span class="eyebrow">SOULSYNC CONTROL ROOM</span><h1>Admin Dashboard 🎀</h1></div><a class="soft-btn" href="{{url_for('admin_logout')}}">Logout</a></div>
   <div class="admin-card"><h2>🎨 Website customization</h2>
     <form method="post" action="{{url_for('update_settings')}}" class="settings-grid">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
